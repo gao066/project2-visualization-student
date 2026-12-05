@@ -114,6 +114,9 @@ def plot_boundary_3d(ax, model, X, y):
     """
     w2, w3, w4 = model.coef_[0]
     b = model.intercept_[0]
+    if abs(w4) < 1e-9:
+        # The plane is then parallel to x4 and cannot be written as x4 = f(x2, x3).
+        raise ValueError("coef_ for x4 is zero: the boundary plane is vertical in this view")
 
     pad2 = 0.10 * np.ptp(X[:, 0])
     pad3 = 0.10 * np.ptp(X[:, 1])

@@ -114,7 +114,14 @@ Task 2、3 三维边界与概率 & 100 朵（versicolor + virginica）；特征 
 
 四张图其实是同一个问题的四个切面：先让模型对网格上每一点给出一个类别（区域图），再让它给出每个类别的概率（概率图），然后把同样两件事放到三个特征上做（三维边界、三维概率）。颜色在整个过程中承担同一个角色——类别固定用三种颜色（setosa 蓝、versicolor 橙棕、virginica 墨绿），概率用 0 到 1 的连续色阶。这样在几张图之间来回看时，不需要重新学一套颜色。
 
+\subsection{复现方式：环境、参数与运行步骤}
+
+环境是 Python 3.13 配 numpy 2.5、matplotlib 3.11、scikit-learn 1.9，依赖见 \texttt{requirements.txt}。复现三步：装依赖后跑 \texttt{python main.py --completed}（图 1--4 与表~\ref{tab:acc}），再跑 \texttt{python task4\_learning\_replay.py}（图~\ref{fig:replay}、图~\ref{fig:curves} 与 GIF）；前者打印 \texttt{Unfinished plotting calls: 0} 即四个函数都已实现。参数全在 \texttt{main.py} 里：7:3 分层划分、\texttt{random\_state=42}、\texttt{n\_estimators=100}、logistic 的 \texttt{max\_iter}（二维 500、三维 1000），探针网格 $160 \times 120$；这些没动过，重复运行结果一致。
+
 \section{实现}
+
+代码分三块：\texttt{main.py} 管数据与拟合（课程提供），\texttt{tasks.py} 只放绘图函数，\texttt{task4\_learning\_replay.py} 做回放。下面按函数说关键决定。
+
 
 \subsection{\texttt{plot\_regions}：把类别网格画成三条带}
 
@@ -275,7 +282,7 @@ logistic 多错的两朵是 133（$5.1 \times 1.5$）与 134（$5.6 \times 1.4$�
 
 \subsection{我的贡献}
 
-四个绘图函数由我实现；三维平面从“溢出坐标盒”改成裁剪到盒内，视角与配色也是看了第一版图之后调的；Task 4 的题目、回放脚本、GIF 与两张辅助图由我完成；README 与这份报告由我整理。\texttt{main.py}、数据划分与两个分类器的拟合是课程提供的，我没有改动；报告里的数字都来自实际运行输出。代码与全部图表的生成脚本见 \url{https://github.com/gao066/project2-visualization-student}，七次提交按“骨架 $\rightarrow$ 绘图函数 $\rightarrow$ Task 4 回放 $\rightarrow$ 文档 $\rightarrow$ 样式修正 $\rightarrow$ 报告”的顺序记录了整个过程。
+四个绘图函数由我实现；三维平面从“溢出坐标盒”改成裁剪到盒内，视角与配色也是看了第一版图之后调的；Task 4 的题目、回放脚本、GIF 与两张辅助图由我完成；README 与这份报告由我整理。\texttt{main.py}、数据划分与两个分类器的拟合是课程提供的，我没有改动；报告里的数字都来自实际运行输出。代码与出图脚本：\url{https://github.com/gao066/project2-visualization-student}。
 
 \newpage
 
