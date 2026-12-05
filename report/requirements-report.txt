@@ -1,0 +1,4 @@
+# 仅用于重新生成实验报告，运行 main.py / task4_learning_replay.py 不需要这些
+python-docx>=1.1
+pymupdf>=1.24
+pywin32>=306      # 仅 Windows：调用 Word 把 docx 导出为 PDF 并统计页数

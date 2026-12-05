@@ -38,6 +38,7 @@ project2-visualization-student/
 │   ├── learning_states.npz      # 301 个 epoch 的 W (2,3) 与 b (3,)
 │   └── learning_history.csv     # 每个 epoch 的训练/验证准确率
 ├── task-sources/                # 课程讲义 Task-1~4.pdf
+├── report/                      # 实验报告（docx / pdf / LaTeX 源与配图）
 └── outputs/
     ├── logistic_regions.png         # Task 1
     ├── logistic_probabilities.png   # Task 1
@@ -106,6 +107,27 @@ epoch 300 的预测区域与 `main.py` 里 logistic 回归的区域有 94.2% 的
   长度相差 0.5 cm，正好卡在两类交界处。
 - logistic 另外错了两朵小尺寸的 virginica（5.1×1.5 与 5.6×1.4 cm），随机森林把它们分对了，
   因为树模型可以直接在花瓣宽度上切一刀，而线性边界只能是一条斜线。
+
+## 实验报告
+
+`report/` 里是同一份报告的三种形式，正文 7 页（上限 8 页），六张图三张表：
+
+- `实验报告_高晨翔_2025681114.docx`：主交付，按学校模板排的封面 + 正文 + 批阅页
+- `实验报告_高晨翔_2025681114.pdf`：同一份文件的导出，方便直接看页数
+- `main.tex`：同一内容的 LaTeX 源，在 Overleaf 上用 **XeLaTeX** 编译（需 Noto Serif CJK SC）
+
+重新生成的方式：
+
+```bash
+python report/make_report_figures.py   # 按印刷尺寸重绘 report/figs/ 下的六张图
+python report/build_report.py          # 生成 docx（需要 python-docx）
+python -m pip install -r report/requirements-report.txt
+```
+
+`report/figs/` 里的图不是 `outputs/` 的简单复制：屏幕版是 8 × 6 英寸、字号偏小，直接印在
+15.5 cm 宽的版心里只剩 5 pt 左右，所以报告用的图是用同一套 `tasks.py` 函数在小画布上重绘的，
+打印出来大约 7 pt。`report/make_report_figures.py` 复刻了 `main.py` 的划分与模型参数，
+保证和 `outputs/` 的结论一致。
 
 ## 作者
 
