@@ -4,6 +4,8 @@
 每个物种的概率怎么分布、三维特征空间里两个物种的分界线长什么样，以及训练过程中
 这条分界线是怎么移动的。
 
+仓库地址：<https://github.com/gao066/project2-visualization-student>
+
 数据是 scikit-learn 自带的 Iris，只取花瓣长度 `x₃` 与花瓣宽度 `x₄` 两个特征（单位 cm）。
 `main.py` 负责数据划分、标准化与模型拟合，`tasks.py` 只负责画图，两者互不越界。
 

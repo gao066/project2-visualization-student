@@ -484,7 +484,8 @@ def build():
     body_para(doc, "四个绘图函数由我实现；三维平面从\"溢出坐标盒\"改成裁剪到盒内，视角与配色也是看了第一版"
                    "图之后调的；Task 4 的题目、回放脚本、GIF 与两张辅助图由我完成；README 与这份报告由我整理。"
                    "main.py、数据划分与两个分类器的拟合是课程提供的，我没有改动；报告里的数字都来自实际"
-                   "运行输出。")
+                   "运行输出。代码与全部图表的生成脚本在 " + "https://github.com/gao066/project2-visualization-student" + " ，"
+                   "七次提交按“骨架 → 绘图函数 → Task 4 回放 → 文档 → 样式修正 → 报告”的顺序记录了整个过程。")
 
     new_page(doc)
     marking_page(doc)
