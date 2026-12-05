@@ -52,8 +52,13 @@ def _label_2d(ax, ylabel=True):
 
 
 def _label_3d(ax):
+    from matplotlib.ticker import MaxNLocator
     for name, text in zip(("xlabel", "ylabel", "zlabel"), AX_LABEL_3D):
         getattr(ax, "set_" + name)(text, color=INK, fontsize=9)
+    # Fewer ticks: three crowded columns of numbers read worse than four round ones.
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_locator(MaxNLocator(4))
+    ax.zaxis.set_major_locator(MaxNLocator(5))
     ax.tick_params(colors=INK, labelsize=7)
 
 
@@ -174,7 +179,7 @@ def plot_probability_3d(ax, model, X, y):
                  fontsize=9, color=INK, pad=10)
     ax.view_init(elev=20, azim=-60)
 
-    cbar = ax.figure.colorbar(sc, ax=ax, shrink=0.6, pad=0.10, ticks=[0.0, 0.5, 1.0])
+    cbar = ax.figure.colorbar(sc, ax=ax, shrink=0.62, pad=0.17, ticks=[0.0, 0.5, 1.0])
     cbar.set_label("P(virginica) at probe", fontsize=7, color=INK, labelpad=6)
     cbar.ax.tick_params(labelsize=7, colors=INK, length=2, pad=1)
     cbar.outline.set_visible(False)
