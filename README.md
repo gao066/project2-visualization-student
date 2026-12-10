@@ -60,7 +60,7 @@ project2-visualization-student/
 | 1 · 二维决策区域 | `plot_regions` | 预测类别区域 + 实测花朵散点 | `logistic_regions.png`、`forest_regions.png` |
 | 1 · 类别概率 | `plot_probabilities` | 三个物种各一张 0–1 概率图 | `logistic_probabilities.png`、`forest_probabilities.png` |
 | 2 · 三维边界 | `plot_boundary_3d` | `P(virginica)=0.5` 平面 + 100 朵花 | `boundary_3d.png` |
-| 3 · 三维概率 | `plot_probability_3d` | 11×15×11 探针的体积概率 | `probability_3d.png` |
+| 3 · 三维概率 | `plot_probability_3d` | 15×11×11 探针的体积概率 | `probability_3d.png` |
 | 4 · 扩展 | `draw_frame` | 301 个保存状态的学习过程 | `task4_*.png`、`task4_learning_replay.gif` |
 
 ## 实现上的几个要点
@@ -73,11 +73,16 @@ project2-visualization-student/
 
 **三维平面**的模型是在原始厘米上拟合的，所以平面直接从系数解出来：
 `x₄ = -(w₂x₂ + w₃x₃ + b)/w₄`。这条平面在坐标盒外会一路延伸，画图时裁掉盒外部分，
-否则整张图被一张薄片糊住。代入 x₂=3.00、x₃=5.00 得 x₄=1.57 cm，与讲义一致。
+否则整张图被一张薄片糊住。平面取中性灰、透明度 0.22，是为了不跟 virginica 的墨绿撞色。
+代入 x₂=3.00、x₃=5.00 得 x₄=1.57 cm，与讲义一致。
 
 **三维概率**要注意列序：这个二分类模型的 `classes_` 是 `[1, 2]`（versicolor、virginica），
 virginica 在第 1 列（从 0 数），不是三分类时的第 2 列。代码里用
 `np.where(model.classes_ == 2)` 按类名取列，不靠记忆。
+
+**三维散点的配色**同样按类名取：`y` 里存的是 1 和 2，直接 `CLASS_INK[int(k)]` 就是橙与墨绿，
+再减 1 会把 versicolor 画成 setosa 的蓝、virginica 画成 versicolor 的橙，图例和点就对不上了。
+空心圈外面套一圈白色描边，是因为 viridis 中段本身就是青绿，墨绿圈单靠颜色浮不出来。
 
 ## Task 4：回放学习过程
 
@@ -121,9 +126,10 @@ epoch 300 的预测区域与 `main.py` 里 logistic 回归的区域有 94.2% 的
 重新生成的方式：
 
 ```bash
+python -m pip install -r report/requirements-report.txt
 python report/make_report_figures.py   # 按印刷尺寸重绘 report/figs/ 下的六张图
 python report/build_report.py          # 生成 docx（需要 python-docx）
-python -m pip install -r report/requirements-report.txt
+python report/export_pdf.py            # 用 Word 导出 pdf 并打印页数（需要 pywin32 + Word）
 ```
 
 `report/figs/` 里的图不是 `outputs/` 的简单复制：屏幕版是 8 × 6 英寸、字号偏小，直接印在
