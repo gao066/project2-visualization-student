@@ -267,7 +267,7 @@ def build():
         ("指导教师", "舒婷", None),
         ("", "高晨翔", ("学号", "2025681114")),
         ("实验时间", "2026 年 12 月 5 日", None),
-        ("提交时间", "2026 年 12 月 5 日", None),
+        ("提交时间", "2026 年 12 月 10 日", None),
     ])
     # The name row needs its label "报告人" on the left.
     tbl = doc.tables[0]
