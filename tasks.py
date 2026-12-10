@@ -16,7 +16,9 @@ CLASS_NAMES = ("setosa", "versicolor", "virginica")
 CLASS_INK = ("#3B6FB6", "#C97B3D", "#2F8F7F")   # measured flowers
 CLASS_FILL = ("#DCE8F5", "#F7E3D1", "#D9EDE7")  # predicted regions, pale
 INK = "#2B2B2B"
-PLANE = "#2F8F7F"
+# Neutral grey, not a species colour: the plane must not compete with the two classes
+# it separates, and virginica's ink is already a green-teal.
+PLANE = "#767676"
 
 CLASS_CMAP = ListedColormap(CLASS_INK)
 CLASS_NORM = BoundaryNorm([-0.5, 0.5, 1.5, 2.5], CLASS_CMAP.N)
@@ -130,10 +132,12 @@ def plot_boundary_3d(ax, model, X, y):
     # it reads as a plane through the cloud rather than a wall across the figure.
     x4g = np.where((x4g < zmin) | (x4g > zmax), np.nan, x4g)
 
-    ax.plot_surface(x2g, x3g, x4g, color=PLANE, alpha=0.30,
+    ax.plot_surface(x2g, x3g, x4g, color=PLANE, alpha=0.22,
                     linewidth=0, antialiased=False, shade=False)
 
-    colours = [CLASS_INK[int(k) - 1] for k in y]
+    # y holds species ids 1 and 2 (versicolor, virginica), so the palette is indexed
+    # directly: a "-1" here would paint versicolor in setosa's blue.
+    colours = [CLASS_INK[int(k)] for k in y]
     ax.scatter(X[:, 0], X[:, 1], X[:, 2], c=colours, s=16,
                edgecolors="white", linewidths=0.35, depthshade=False)
 
@@ -172,9 +176,14 @@ def plot_probability_3d(ax, model, X, y):
                     cmap="viridis", vmin=0.0, vmax=1.0, s=7, alpha=0.45,
                     linewidths=0, depthshade=False)
 
-    colours = [CLASS_INK[int(k) - 1] for k in y]
-    ax.scatter(X[:, 0], X[:, 1], X[:, 2], facecolors="none", edgecolors=colours,
-               s=34, linewidths=1.1, depthshade=False)
+    # Observed flowers as hollow rings, drawn twice: a white under-ring keeps them
+    # legible where the viridis probes are the same green as virginica's ink.
+    for k in (1, 2):
+        own = y == k
+        ax.scatter(X[own, 0], X[own, 1], X[own, 2], facecolors="none",
+                   edgecolors="white", s=34, linewidths=2.6, depthshade=False)
+        ax.scatter(X[own, 0], X[own, 1], X[own, 2], facecolors="none",
+                   edgecolors=CLASS_INK[k], s=34, linewidths=1.2, depthshade=False)
 
     _label_3d(ax)
     ax.set_box_aspect((1.15, 1.0, 0.85))
